@@ -1,0 +1,14 @@
+<h2>Verify OTP</h2>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    <label>Enter OTP</label>
+    <input type="text" name="otp" maxlength="6" required>
+    <button type="submit">Verify</button>
+</form>
